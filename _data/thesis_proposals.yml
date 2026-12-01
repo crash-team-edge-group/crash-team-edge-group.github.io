@@ -1,4 +1,5 @@
 # One entry per thesis proposal. Add a new "- title:" block to add a proposal.
+# pdf (optional): file name of the proposal PDF copied into assets/thesis/ (e.g. pdf: "edhoc-oscore.pdf"); a PDF icon appears next to the title once set.
 # supervisors / contacts: name + email (the email is copied to the clipboard on click).
 - title: "Post-Quantum Secure Messages for IoT Devices"
   area: software

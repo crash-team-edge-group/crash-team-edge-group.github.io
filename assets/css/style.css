@@ -311,12 +311,20 @@ ul.thesis-supervisors { list-style: none; padding: 0; }
 .area-req ul { margin: 0; padding-left: 1.2rem; }
 .area-req li { margin: .15rem 0; }
 .area-req li::marker { color: var(--area); }
-.area-theses { padding: 1.2rem 1.4rem 1.4rem; }
-.area-theses ul.thesis-list { margin: 0; }
-.area-empty {
-  display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; color: var(--muted);
-  border: 1px dashed var(--area); border-radius: 12px; padding: 1rem 1.4rem;
+.area-theses { border-top: 1px solid var(--line); }
+.area-toggle {
+  cursor: pointer; list-style: none; padding: .8rem 1.4rem; font-weight: 700; color: var(--area);
 }
+.area-toggle::-webkit-details-marker { display: none; }
+.area-toggle::before { content: "▸ "; }
+.area-theses[open] > .area-toggle::before { content: "▾ "; }
+.area-toggle:hover { background: color-mix(in srgb, var(--area) 8%, var(--card)); }
+.area-theses ul.thesis-list { margin: 0; padding: .4rem 1.4rem 1.4rem; }
+.thesis-pdf {
+  display: inline-flex; vertical-align: middle; margin-left: .5rem; color: var(--area, var(--accent));
+  border-radius: 6px; padding: 1px;
+}
+.thesis-pdf:hover, .thesis-pdf:focus-visible { background: var(--area, var(--accent)); color: var(--accent-ink); }
 @media (max-width: 900px) { .area-info { grid-template-columns: 1fr; gap: 1rem; } }
 
 code, pre, kbd { font-family: var(--font-mono); }

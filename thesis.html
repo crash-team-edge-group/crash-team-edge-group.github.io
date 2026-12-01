@@ -25,9 +25,9 @@ description: Thesis proposals offered by the CRASH team.
     <div class="effort">
       {% for label in labels %}
       {% assign v = efforts[forloop.index0] | plus: 0 %}
-      <div class="effort-row" role="img" aria-label="{{ label | escape }}: {{ v }} out of 3">
+      <div class="effort-row" role="img" aria-label="{{ label | escape }}: {{ v }} out of 4">
         <span class="effort-label">{{ label | escape }}</span>
-        <span class="dots" aria-hidden="true">{% for i in (1..3) %}<span class="dot{% if i <= v %} on{% endif %}"></span>{% endfor %}</span>
+        <span class="dots" aria-hidden="true">{% for i in (1..4) %}<span class="dot{% if i <= v %} on{% endif %}"></span>{% endfor %}</span>
       </div>
       {% endfor %}
     </div>
@@ -36,13 +36,16 @@ description: Thesis proposals offered by the CRASH team.
       <ul>{% for r in a.requirements %}<li>{{ r }}</li>{% endfor %}</ul>
     </div>
   </div>
-  <div class="area-theses">
+  {% if area_theses.size > 0 %}
+  <details class="area-theses">
+    <summary class="area-toggle">Proposals ({{ area_theses.size }})</summary>
 <ul class="thesis-list">
 {% for t in area_theses %}
     <li class="thesis">
       <details class="thesis-main">
         <summary>
           <span class="thesis-title">{{ t.title }}</span>
+          {% if t.pdf %}<a class="thesis-pdf" href="{{ '/assets/thesis/' | append: t.pdf | relative_url }}" download title="Download the proposal (PDF)" aria-label="Download the proposal (PDF): {{ t.title | escape }}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><text x="12" y="17" text-anchor="middle" font-size="5.5" font-weight="700" fill="currentColor" stroke="none" font-family="sans-serif">PDF</text></svg></a>{% endif %}
           {% if t.subtitle %}<span class="thesis-subtitle">{{ t.subtitle }}</span>{% endif %}
           <span class="thesis-summary">{{ t.summary }}</span>
         </summary>
@@ -78,14 +81,10 @@ description: Thesis proposals offered by the CRASH team.
         </div>
       </details>
     </li>
-{% else %}
-  <li class="area-empty">
-    <span>New proposals coming soon. Interested? Write to us with your CV.</span>
-    <button type="button" class="copy-mail" data-email="alessandra.dolmeta@polito.it" title="Copy email address">Copy email</button>
-  </li>
 {% endfor %}
 </ul>
-  </div>
+  </details>
+  {% endif %}
 </section>
 {% endfor %}
 
