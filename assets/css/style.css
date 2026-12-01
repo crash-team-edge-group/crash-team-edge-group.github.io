@@ -6,6 +6,9 @@
   --link: #ffcc66;        /* lighter amber for text links */
   --accent-ink: #0e1013;  /* text on amber fills */
   --teal: var(--accent); --gold: var(--accent); --coral: var(--accent);
+  /* thesis areas: each >= 4.5:1 as text on --card */
+  --area-arch: #8c9eff; --area-hwsec: #ff7a59; --area-real: #4cc38a;
+  --area-noc: #3fc8e4; --area-sw: #ffb627;
   --logo-filter: none;
   --font-text: "Karla", -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-head: var(--font-text);
@@ -234,14 +237,14 @@ ul.thesis-list { list-style: none; padding: 0; display: flex; flex-direction: co
 .thesis {
   border: 1px solid var(--line); border-radius: 12px; padding: 1.2rem 1.4rem;
   background: var(--card);
-  border-left: 5px solid var(--gold);
+  border-left: 5px solid var(--area, var(--gold));
 }
 .thesis-main summary { cursor: pointer; list-style: none; }
 .thesis-main summary::-webkit-details-marker { display: none; }
-.thesis-main summary::before { content: "▸ "; color: var(--gold); font-weight: 700; }
+.thesis-main summary::before { content: "▸ "; color: var(--area, var(--gold)); font-weight: 700; }
 .thesis-main[open] summary::before { content: "▾ "; }
 .thesis-title { font-weight: 800; font-size: 1.25rem; color: var(--fg); }
-.thesis-subtitle { display: block; color: var(--teal); font-weight: 600; font-size: .95rem; margin-top: .25rem; }
+.thesis-subtitle { display: block; color: var(--area, var(--teal)); font-weight: 600; font-size: .95rem; margin-top: .25rem; }
 .thesis-summary { display: block; color: var(--muted); font-size: .92rem; margin-top: .5rem; }
 .thesis-body { margin: 1.1rem 0 0; font-size: .95rem; }
 .thesis-body h3 {
@@ -271,6 +274,46 @@ ul.thesis-supervisors { list-style: none; padding: 0; }
 }
 .copy-mail:hover { background: var(--accent); color: var(--accent-ink); }
 .copy-mail.copied { border-color: var(--teal); color: var(--teal); background: transparent; }
+
+/* Thesis areas */
+.area-arch { --area: var(--area-arch); }
+.area-hwsec { --area: var(--area-hwsec); }
+.area-real { --area: var(--area-real); }
+.area-noc { --area: var(--area-noc); }
+.area-sw { --area: var(--area-sw); }
+.area-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin: 1.5rem 0 .8rem; }
+.area-card {
+  display: flex; flex-direction: column; gap: .7rem; text-decoration: none; color: var(--fg);
+  border: 1px solid var(--line); border-top: 4px solid var(--area); border-radius: 10px;
+  background: var(--card); padding: 1rem;
+}
+.area-card:hover, .area-card:focus-visible { border-color: var(--area); }
+.area-card-name { font-weight: 800; font-size: 1.1rem; color: var(--area); }
+.area-card-tagline { color: var(--muted); font-size: .88rem; }
+.effort { display: flex; flex-direction: column; gap: .3rem; margin-top: auto; }
+/* Align name / tagline / dots / requirements across cards where subgrid is supported */
+@supports (grid-template-rows: subgrid) {
+  .area-grid { row-gap: 0; }
+  .area-card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: .7rem; margin-bottom: 1rem; }
+  .effort { margin-top: 0; align-content: start; }
+}
+.effort-row { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-size: .82rem; }
+.dots { display: inline-flex; gap: .25rem; flex: none; }
+.dot { width: .7rem; height: .7rem; border-radius: 50%; border: 1.5px solid var(--area); }
+.dot.on { background: var(--area); }
+.area-card-req { font-size: .82rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: .6rem; }
+.area-card-req-title { display: block; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: .72rem; color: var(--fg); margin-bottom: .2rem; }
+.area-card-req ul { margin: 0; padding-left: 1.1rem; }
+.area-note { color: var(--muted); font-size: .92rem; margin: 0 0 2rem; }
+.area-title { color: var(--area); margin-bottom: .2rem; scroll-margin-top: 1rem; }
+.area-tagline { color: var(--muted); margin: 0 0 1rem; }
+.area-section { margin-bottom: 2rem; }
+.area-empty {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; color: var(--muted);
+  border: 1px dashed var(--area); border-radius: 12px; padding: 1rem 1.4rem; background: var(--card);
+}
+@media (max-width: 1100px) { .area-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .area-grid { grid-template-columns: 1fr; } }
 
 code, pre, kbd { font-family: var(--font-mono); }
 ul.partner-topics { list-style: none; padding: 0; }

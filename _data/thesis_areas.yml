@@ -1,0 +1,49 @@
+# One entry per thesis area, in display order.
+# color: CSS class suffix (area-<color>) defined in assets/css/style.css.
+# effort: 0-3 for each of rtl, research, lab, software.
+- id: architecture
+  name: "Architecture"
+  tagline: "Design new crypto hardware and integrate it in a RISC-V SoC"
+  color: arch
+  effort: { rtl: 3, research: 3, lab: 1, software: 1 }
+  requirements:
+    - "Digital design (SystemVerilog/VHDL)"
+    - "Computer architecture"
+
+- id: hwsec
+  name: "Hardware security"
+  tagline: "Attack and protect hardware: measure leakage and faults, then fix them"
+  color: hwsec
+  effort: { rtl: 2, research: 2, lab: 3, software: 2 }
+  requirements:
+    - "Digital design"
+    - "Python"
+    - "Hardware Security course is a plus"
+
+- id: realworld
+  name: "Real-world systems"
+  tagline: "Bring our accelerators into a real system and measure energy and latency"
+  color: real
+  effort: { rtl: 2, research: 2, lab: 2, software: 3 }
+  requirements:
+    - "C and embedded systems"
+    - "Interest in the application domain"
+
+- id: noc
+  name: "Crypto on NoC"
+  tagline: "Crypto in many-core and chiplet systems: interconnects, shared accelerators"
+  color: noc
+  effort: { rtl: 3, research: 3, lab: 2, software: 2 }
+  requirements:
+    - "Digital design, SoC integration"
+    - "C and some Linux"
+
+- id: software
+  name: "Secure software & protocols"
+  tagline: "Bring post-quantum crypto into real protocols and firmware on RISC-V: secure messages, device identity, satellite links"
+  color: sw
+  effort: { rtl: 0, research: 2, lab: 2, software: 3 }
+  requirements:
+    - "C"
+    - "Applied cryptography"
+    - "Linux / RISC-V assembly is a plus"

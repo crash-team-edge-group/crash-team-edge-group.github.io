@@ -1,6 +1,7 @@
 # One entry per thesis proposal. Add a new "- title:" block to add a proposal.
 # supervisors / contacts: name + email (the email is copied to the clipboard on click).
 - title: "Post-Quantum Secure Messages for IoT Devices"
+  area: software
   subtitle: "Classical, hybrid and post-quantum EDHOC + OSCORE on a RISC-V MCU"
   summary: "Implement and measure classical, hybrid and post-quantum EDHOC + OSCORE on the X-HEEP RISC-V platform, then quantify the gain from our ML-KEM and Keccak accelerators."
   prerequisites: "C, cryptography"
@@ -24,6 +25,7 @@
       email: "valeria.piscopo@polito.it"
 
 - title: "Post-Quantum Device Identity: Proving a Chip Is Genuine"
+  area: software
   subtitle: "DICE boot layers with ML-DSA keys on an open RISC-V core"
   summary: "Build DICE attestation with post-quantum ML-DSA keys on the Ibex RISC-V core, so a server can verify that a device is genuine and runs untouched firmware."
   prerequisites: "C, cryptography"
@@ -47,6 +49,7 @@
       email: "valeria.piscopo@polito.it"
 
 - title: "Post-Quantum Security for Satellite Links"
+  area: software
   subtitle: "Quantum-safe key renewal in orbit for CCSDS SDLS"
   summary: "Emulate a satellite and a ground station, add post-quantum key renewal (ML-KEM) and authentication (ML-DSA) to CCSDS SDLS, then port it to RISC-V."
   prerequisites: "C, Linux, cryptography"
@@ -70,6 +73,7 @@
       email: "enrico.manfredi@polito.it"
 
 - title: "HERMIT: Protecting Only What Must Be Protected"
+  area: software
   subtitle: "Side-channel protection with our masked RISC-V coprocessor"
   summary: "Write crypto code for RISC-V, move only its secret-dependent parts to HERMIT, our masked coprocessor, and verify the protection with real power measurements."
   prerequisites: "C, RISC-V assembly"
