@@ -8,38 +8,35 @@ description: Thesis proposals offered by the CRASH team.
 <p>Thesis proposals offered by the CRASH team. Click a proposal for details, then use the button to copy a supervisor's email and send your CV and a short message.</p>
 <p>Don't see your topic? Want something more hardware-oriented? Propose your own idea — write to us with your CV.</p>
 
-<section class="area-overview" aria-label="Thesis areas">
-  <div class="area-grid">
-  {% for a in site.data.thesis_areas %}
-    {% assign efforts = a.effort.rtl | append: "," | append: a.effort.research | append: "," | append: a.effort.lab | append: "," | append: a.effort.software | split: "," %}
-    {% assign labels = "RTL design|Research|Lab & measures|Software" | split: "|" %}
-    <a class="area-card area-{{ a.color }}" href="#{{ a.id }}">
-      <span class="area-card-name">{{ a.name | escape }}</span>
-      <span class="area-card-tagline">{{ a.tagline }}</span>
-      <span class="effort">
-        {% for label in labels %}
-        {% assign v = efforts[forloop.index0] | plus: 0 %}
-        <span class="effort-row" role="img" aria-label="{{ label | escape }}: {{ v }} out of 3">
-          <span class="effort-label">{{ label | escape }}</span>
-          <span class="dots" aria-hidden="true">{% for i in (1..3) %}<span class="dot{% if i <= v %} on{% endif %}"></span>{% endfor %}</span>
-        </span>
-        {% endfor %}
-      </span>
-      <span class="area-card-req">
-        <span class="area-card-req-title">Requirements</span>
-        <ul>{% for r in a.requirements %}<li>{{ r }}</li>{% endfor %}</ul>
-      </span>
-    </a>
-  {% endfor %}
-  </div>
-  <p class="area-note">Every thesis: a working prototype, measured results, a written analysis of the state of the art.</p>
-</section>
+<p class="area-note">Every thesis: a working prototype, measured results, a written analysis of the state of the art.</p>
+
+<nav class="area-chips" aria-label="Thesis areas">
+  {% for a in site.data.thesis_areas %}<a class="area-chip area-{{ a.color }}" href="#{{ a.id }}">{{ a.name | escape }}</a>{% endfor %}
+</nav>
 
 {% for a in site.data.thesis_areas %}
 {% assign area_theses = site.data.thesis_proposals | where: "area", a.id %}
-<div class="area-section area-{{ a.color }}">
-<h2 class="area-title" id="{{ a.id }}">{{ a.name | escape }}</h2>
-<p class="area-tagline">{{ a.tagline }}</p>
+{% assign efforts = a.effort.rtl | append: "," | append: a.effort.research | append: "," | append: a.effort.lab | append: "," | append: a.effort.software | split: "," %}
+{% assign labels = "RTL design|Research|Lab & measures|Software" | split: "|" %}
+<section class="area-box area-{{ a.color }}" id="{{ a.id }}">
+  <h2 class="area-head">{{ a.name | escape }}</h2>
+  <div class="area-info">
+    <p class="area-info-tagline">{{ a.tagline }}</p>
+    <div class="effort">
+      {% for label in labels %}
+      {% assign v = efforts[forloop.index0] | plus: 0 %}
+      <div class="effort-row" role="img" aria-label="{{ label | escape }}: {{ v }} out of 3">
+        <span class="effort-label">{{ label | escape }}</span>
+        <span class="dots" aria-hidden="true">{% for i in (1..3) %}<span class="dot{% if i <= v %} on{% endif %}"></span>{% endfor %}</span>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="area-req">
+      <h3 class="area-req-title">Requirements</h3>
+      <ul>{% for r in a.requirements %}<li>{{ r }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+  <div class="area-theses">
 <ul class="thesis-list">
 {% for t in area_theses %}
     <li class="thesis">
@@ -88,7 +85,8 @@ description: Thesis proposals offered by the CRASH team.
   </li>
 {% endfor %}
 </ul>
-</div>
+  </div>
+</section>
 {% endfor %}
 
 <h2>Theses with our industrial partners</h2>
