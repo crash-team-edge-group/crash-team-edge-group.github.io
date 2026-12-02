@@ -96,3 +96,105 @@
       email: "alessandra.dolmeta@polito.it"
     - name: "Federico Runco (contact)"
       email: "federico.runco@esterni.polito.it"
+
+- title: "A Hardware Accelerator for On-Board Hyperspectral Image Compression"
+  area: architecture
+  pdf: "D1.pdf"
+  subtitle: "Efficient data compression of satellite hyperspectral images for fast SAT-COM"
+  summary: "Build an FPGA accelerator for CCSDS 123.0-B-2 hyperspectral image compression, choosing the techniques that remove its feedback loop, and compare it with SHyLoC and published designs."
+  prerequisites: "Digital design, SystemVerilog or VHDL, C or Python"
+  motivations:
+    - "Hyperspectral instruments produce data faster than on-board storage and downlink bandwidth grow, so compression is part of the payload."
+    - "The predictor of CCSDS 123.0-B-2 has a feedback loop that cannot simply be pipelined, and it limits throughput most in near-lossless mode."
+    - "Each technique that removes the loop gives up something different, so the best combination for an accelerator is still open."
+  outcomes:
+    - "A study comparing published throughput, resources and compression of SHyLoC, the loop-removal techniques and alternative algorithms."
+    - "A software model on the CCSDS test images that fixes the algorithm, the techniques and the input order."
+    - "An RTL accelerator, verified bit-exact against the model and run on an FPGA board."
+    - "Throughput, resources, power and compression measured and compared with the state of the art, also per unit of area."
+  plan:
+    - "Study: state of the art, selection of the test images"
+    - "Model: candidate options, compression and hardware cost"
+    - "Specify: choices fixed with the supervisors"
+    - "Design: RTL, bit-exact verification, FPGA bring-up"
+    - "Optimise, measure and compare with the state of the art"
+  supervisors:
+    - name: "Enrico Manfredi"
+      email: "enrico.manfredi@polito.it"
+
+- title: "Where Should a Wearable Medical Device Run Its Post-Quantum Cryptography?"
+  area: realworld
+  pdf: "A1.pdf"
+  subtitle: "Lifecycle cost and hardware support for ML-KEM and ML-DSA on an open RISC-V biomedical platform"
+  summary: "Model the whole life of a wearable medical device, run ML-KEM, ML-DSA and Ascon on X-HEEP, design the hardware module worth adding, and measure the battery autonomy lost to security."
+  prerequisites: "Digital design, SystemVerilog or VHDL, embedded C"
+  motivations:
+    - "Wearable and implantable devices stay in service for years, and their public-key cryptography must become post-quantum."
+    - "Published works study protocols or standalone engines separately, never the joint cost of cryptography, radio and medical workload on one SoC."
+    - "Where the post-quantum functions should run (software, instruction extension or accelerator) depends on how often each operation is used."
+  outcomes:
+    - "A structured review of post-quantum medical systems, their protocol flows and the hardware accelerators involved."
+    - "A lifecycle model of a reference device and the full application running on X-HEEP, validated against test vectors."
+    - "A hardware module chosen at a design review, integrated in X-HEEP, with energy per operation measured."
+    - "Battery autonomy lost to security for each usage profile, with and without hardware support."
+  plan:
+    - "Study: state of the art and the flow a real device executes"
+    - "Model: lifecycle of the reference device and metrics"
+    - "Software: ML-KEM, ML-DSA and Ascon on X-HEEP, profiling"
+    - "Design review, then RTL module and integration"
+    - "Evaluate: energy, radio model, design guidelines"
+  supervisors:
+    - name: "Alessandra Dolmeta"
+      email: "alessandra.dolmeta@polito.it"
+    - name: "Valeria Piscopo"
+      email: "valeria.piscopo@polito.it"
+
+- title: "Post-Quantum Plug and Charge on a RISC-V Vehicle Charging Controller"
+  area: realworld
+  pdf: "A2.pdf"
+  subtitle: "Can an electric vehicle authenticate to a charging station with post-quantum cryptography within the time budget of ISO 15118-20?"
+  summary: "Inventory the public-key operations of an ISO 15118-20 Plug and Charge session, measure them on X-HEEP, and design a dedicated architecture that fits the timing budget of the standard."
+  prerequisites: "Digital design, SystemVerilog or VHDL, embedded C"
+  motivations:
+    - "A vehicle stays on the road for over a decade, so its charging credentials must resist quantum computers."
+    - "Post-quantum keys and signatures are larger and heavier, and every exchange must meet the timeouts of the standard."
+    - "No study looks at the complete session from the vehicle side on a controller-class device with hardware acceleration."
+  outcomes:
+    - "Operation and message inventory of a session, for the classical baseline and at least two post-quantum combinations."
+    - "Cycles, memory and energy of every operation on X-HEEP, in software and with acceleration."
+    - "A timing model combining computation, power-line transmission and the standard's timeouts."
+    - "A dedicated architecture in RTL, integrated on X-HEEP and compared with the existing accelerators."
+  plan:
+    - "Study: ISO 15118-20, TLS 1.3, post-quantum variants"
+    - "Inventory: operations, message sizes, timing requirements"
+    - "Measure: software and group accelerators, timing model"
+    - "Choose the solution with the supervisors, then design the architecture"
+    - "Evaluate area, cycles and session time"
+  supervisors:
+    - name: "Valeria Piscopo"
+      email: "valeria.piscopo@polito.it"
+
+- title: "Loose or Tight: Where Does a Fault Hurt More?"
+  area: hwsec
+  pdf: "S1.pdf"
+  subtitle: "Fault-injection analysis of a Keccak accelerator coupled to a RISC-V core as a peripheral and as an instruction-set extension"
+  summary: "Integrate the same Keccak accelerator on X-HEEP as a peripheral and as a CV-X-IF extension, find the faults that let a forged KMAC tag pass, and design countermeasures at the interface."
+  prerequisites: "Digital design, SystemVerilog or VHDL, Python"
+  motivations:
+    - "A single fault can make a verification believe that a forged tag matches."
+    - "Fault simulators analyse either the core or the circuit, not the interface between a core and its accelerator."
+    - "Whether one coupling style is easier to protect is an open design question for the group."
+  outcomes:
+    - "A documented threat and fault model, with attacker goals expressed as properties."
+    - "The same Keccak-f[1600] core on X-HEEP in both coupling styles, with a KMAC tag-verification program."
+    - "Fault-injection campaigns (InjectaFault) and formal analysis (µArchiFI) of the critical points."
+    - "At least one countermeasure at the interface, with its area and cycle overhead."
+  plan:
+    - "Study: fault attacks, Keccak and KMAC, X-HEEP, tool set-up"
+    - "Define the threat model as properties"
+    - "Integrate the two coupling styles and validate"
+    - "Simulate faults, then verify critical points formally"
+    - "Design and verify countermeasures, measure overhead"
+  supervisors:
+    - name: "Valeria Piscopo"
+      email: "valeria.piscopo@polito.it"

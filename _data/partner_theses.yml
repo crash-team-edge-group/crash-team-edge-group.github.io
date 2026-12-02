@@ -1,6 +1,7 @@
 # Thesis offers from industrial partners. Either "topics" (a list) or "open_call" (free text).
 # contacts: name + email (the email is copied to the clipboard on click).
 - partner: "Telsy"
+  color: telsy
   about: "Crypto Engineering team, TIM Group — Embedded Software & FPGA proposals 2027"
   topics:
     - title: "Custom & Trusted FPGA Secure Boot"
@@ -21,6 +22,7 @@
     - { name: "Gabriele Coppolino", email: "gabriele.coppolino@telsy.it" }
     - { name: "Guglielmo Morgari", email: "guglielmo.morgari@telsy.it" }
 - partner: "Security Pattern"
+  color: secpat
   about: "Italian scale-up (2017) building security solutions for embedded systems and IoT — ASIC, FPGA and microcontrollers. First Italian cybersecurity company certified to IEC 62443-4-1."
   open_call: "Available for theses on security for embedded devices: write with your CV and the topics you are interested in."
   website: "https://securitypattern.com"

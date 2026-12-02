@@ -91,7 +91,7 @@ description: Thesis proposals offered by the CRASH team.
 <h2>Theses with our industrial partners</h2>
 <ul class="thesis-list">
 {% for pt in site.data.partner_theses %}
-  <li class="thesis">
+  <li class="thesis{% if pt.color %} area-{{ pt.color }}{% endif %}">
     <details class="thesis-main">
       <summary>
         <span class="thesis-title">{{ pt.partner }}</span>

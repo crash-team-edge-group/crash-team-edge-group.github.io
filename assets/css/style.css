@@ -9,6 +9,7 @@
   /* thesis areas: each >= 4.5:1 as text on --card */
   --area-arch: #8c9eff; --area-hwsec: #ff7a59; --area-real: #4cc38a;
   --area-noc: #3fc8e4; --area-sw: #ffb627;
+  --area-telsy: #ff6fb1; --area-secpat: #b9d94c;
   --logo-filter: none;
   --font-text: "Karla", -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-head: var(--font-text);
@@ -281,6 +282,8 @@ ul.thesis-supervisors { list-style: none; padding: 0; }
 .area-real { --area: var(--area-real); }
 .area-noc { --area: var(--area-noc); }
 .area-sw { --area: var(--area-sw); }
+.area-telsy { --area: var(--area-telsy); }
+.area-secpat { --area: var(--area-secpat); }
 .area-note { color: var(--muted); font-size: .95rem; margin: 0 0 1rem; }
 .area-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 2rem; }
 .area-chip {
