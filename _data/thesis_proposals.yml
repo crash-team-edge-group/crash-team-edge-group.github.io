@@ -198,3 +198,57 @@
   supervisors:
     - name: "Valeria Piscopo"
       email: "valeria.piscopo@polito.it"
+
+- title: "Can Secure Execution Survive Speculation?"
+  area: hwsec
+  pdf: "S2.pdf"
+  subtitle: "Bringing the HERMIT masked coprocessor to a superscalar out-of-order RISC-V core"
+  summary: "Integrate HERMIT into PULP C910, a superscalar out-of-order RISC-V core in the Cheshire SoC, define how masked instructions behave under speculation and flushes, and compare it with the CVA6 integration."
+  prerequisites: "Digital design, SystemVerilog, computer architecture, C and RISC-V assembly"
+  motivations:
+    - "Masking protects secrets from power analysis, but in software the pipeline, register file and bypass network can bring two shares together."
+    - "HERMIT executes masked instructions on a dedicated datapath, but today it runs only on the in-order CVA6 core."
+    - "On an out-of-order core a masked instruction may start on a wrong path, so coprocessor state must survive flushes, exceptions and interrupts."
+  outcomes:
+    - "HERMIT integrated into PULP C910 through HCI, with masked instructions issued at commit, running correctly in simulation and on FPGA."
+    - "Verification of branch mispredictions, flushes, exceptions and interrupts during masked instructions."
+    - "Comparison with the CVA6 integration in area, maximum frequency and cycle count, plus a leakage assessment of a masked workload."
+    - "A set of design rules for coupling masked coprocessors to speculative cores."
+  plan:
+    - "Study: masking, HERMIT and C910 microarchitecture"
+    - "Bring-up: Cheshire with C910, simulation and Linux on FPGA"
+    - "Design: HCI port and speculation policy"
+    - "Integrate in RTL and verify with directed tests"
+    - "FPGA prototype, comparison with CVA6, leakage assessment"
+  supervisors:
+    - name: "Alessandra Dolmeta"
+      email: "alessandra.dolmeta@polito.it"
+    - name: "Federico Runco (contact)"
+      email: "federico.runco@esterni.polito.it"
+
+- title: "A Portable, Root-of-Trust-Driven Memory Protection Architecture for RISC-V SoCs"
+  area: architecture
+  pdf: "D2.pdf"
+  subtitle: "Inline memory encryption, bus-level access control and key management on the X-ALP platform"
+  summary: "Design portable IPs that encrypt off-chip DRAM and restrict bus masters, with keys provisioned by the HORCRUX root of trust and never exposed to software, then integrate them in X-ALP."
+  prerequisites: "Digital design, SystemVerilog, AXI4, C for bare-metal systems, basic cryptography"
+  motivations:
+    - "Data in use sits in plaintext in external DRAM, where a physical attacker can probe or dump it."
+    - "The debug module and external bus masters can reach the whole address space of X-ALP."
+    - "Open RISC-V offers isolation primitives, but no open, reusable block that protects off-chip memory and integrates with a root of trust."
+  outcomes:
+    - "A threat model and an architecture specification with system-independent interfaces."
+    - "An inline encryption engine between the LLC and the DRAM, and a bus firewall, verified standalone and integrated in X-ALP."
+    - "A key store and sideload port in HORCRUX, so keys are not readable by software."
+    - "Area, power and performance overhead on the ZCU104 FPGA, with attack demonstrations."
+  plan:
+    - "Study: TEEs, memory protection, X-ALP and HORCRUX"
+    - "Specify: threat model, interfaces, cipher and key management"
+    - "Design and verify the encryption engine"
+    - "Bus firewall, HORCRUX key store and integration in X-ALP"
+    - "FPGA prototype, evaluation and attack demonstrations"
+  supervisors:
+    - name: "Alessandra Dolmeta"
+      email: "alessandra.dolmeta@polito.it"
+    - name: "Valeria Piscopo"
+      email: "valeria.piscopo@polito.it"
